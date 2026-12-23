@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clark Systems | Automated Missed-Call Recovery & SMS Booking</title>
+    <meta name="description" content="24/7 automated missed-call text recovery, AI SMS booking, and past-patient reactivation for independent medical clinics and local service businesses in South Florida.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Times New Roman"', 'Times', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#070709',
+                            900: '#0c0c10',
+                            850: '#121217',
+                            800: '#1a1a22',
+                            700: '#272733',
+                        },
+                        gold: {
+                            100: '#f9f1d8',
+                            200: '#f0dea6',
+                            300: '#e2c46d',
+                            400: '#d4af37',
+                            500: '#b89428',
+                            600: '#94741c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070709;
+            color: #e5e5ea;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f9f1d8 0%, #d4af37 50%, #b89428 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border {
+            border-color: rgba(212, 175, 55, 0.28);
+        }
+        .gold-glow {
+            box-shadow: 0 0 40px -10px rgba(212, 175, 55, 0.18);
+        }
+        .card-surface {
+            background: linear-gradient(180deg, rgba(18, 18, 23, 0.96) 0%, rgba(12, 12, 16, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .card-surface-featured {
+            background: linear-gradient(180deg, rgba(26, 23, 14, 0.95) 0%, rgba(12, 12, 16, 0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.48);
+        }
+        @keyframes messagePop {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .msg-anim {
+            animation: messagePop 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-400/30 selection:text-gold-100">
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-obsidian-950/90 backdrop-blur-md">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+            <a href="#" class="flex items-center gap-3">
+                <div class="flex h-9 w-9 items-center justify-center rounded border border-gold-400/50 bg-gold-400/10 font-serif text-lg font-bold tracking-wider text-gold-300">
+                    CS
+                </div>
+                <div class="leading-tight">
+                    <div class="font-serif text-lg font-bold tracking-widest text-white">CLARK SYSTEMS</div>
+                    <div class="text-[10px] uppercase tracking-[0.22em] text-gold-300/80">Palm Beach County, FL</div>
+                </div>
+            </a>
+
+            <nav class="hidden items-center gap-7 text-sm text-zinc-300 md:flex">
+                <a href="#how-it-works" class="transition hover:text-gold-300">How It Works</a>
+                <a href="#packages" class="transition hover:text-gold-300">Packages</a>
+                <a href="#comparison" class="transition hover:text-gold-300">Compare</a>
+                <a href="#reactivation" class="transition hover:text-gold-300">Reactivation</a>
+                <a href="#faq" class="transition hover:text-gold-300">FAQ</a>
+            </nav>
+
+            <a href="tel:7282411810" class="rounded border border-gold-400/60 bg-gold-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-gold-200 transition hover:bg-gold-400 hover:text-obsidian-950">
+                Live Demo: (728) 241-1810
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-white/5 pt-16 pb-20 md:pt-24 md:pb-28">
+        <div class="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gold-400/10 blur-[120px]"></div>
+
+        <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+                <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/5 px-3.5 py-1.5 text-xs font-medium text-gold-200">
+                    <span class="h-2 w-2 rounded-full bg-gold-400"></span>
+                    24/7 Automated Missed-Call Recovery &amp; SMS Booking
+                </div>
+
+                <h1 class="font-serif text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                    Never Miss Another <span class="gold-gradient-text">Customer Call.</span>
+                </h1>
+
+                <p class="mt-6 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+                    Built for <strong class="font-medium text-white">independent medical &amp; wellness clinics</strong> and <strong class="font-medium text-white">local service businesses</strong>. Whenever a call goes unanswered, Clark Systems texts the caller back within seconds, answers common questions, and gets them booked before they call the next spot on Google.
+                </p>
+
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <a href="tel:7282411810" class="inline-flex items-center justify-center gap-2 rounded bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-6 py-3.5 text-sm font-semibold text-obsidian-950 shadow-lg transition hover:brightness-110">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        Call (728) 241-1810 for Live Demo
+                    </a>
+                    <a href="#packages" class="inline-flex items-center justify-center rounded border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-medium text-white transition hover:border-gold-400/50 hover:text-gold-200">
+                        View Starter, Core &amp; Pro
+                    </a>
+                </div>
+
+                <p class="mt-4 text-xs text-zinc-400">
+                    Try it right now on your phone: call <span class="font-semibold text-gold-200">(728) 241-1810</span>, let it hang up, and check your text messages.
+                </p>
+
+                <div class="mt-10 grid grid-cols-3 gap-6 border-t border-white/10 pt-6">
+                    <div>
+                        <div class="font-serif text-2xl font-bold text-gold-300">&lt; 10 sec</div>
+                        <div class="mt-1 text-xs text-zinc-400">Instant SMS response</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-2xl font-bold text-gold-300">24 / 7</div>
+                        <div class="mt-1 text-xs text-zinc-400">After-hours &amp; peak rush</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-2xl font-bold text-gold-300">Local</div>
+                        <div class="mt-1 text-xs text-zinc-400">Built in Boca Raton, FL</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive SMS Demo Mockup -->
+            <div class="lg:col-span-5">
+                <div class="gold-glow mx-auto max-w-sm rounded-[2rem] border border-gold-400/35 bg-obsidian-900 p-4 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-white/10 px-2 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-full bg-gold-400/15 font-serif text-xs font-bold text-gold-300">CS</div>
+                            <div>
+                                <div class="text-xs font-semibold text-white">Clark Systems Demo</div>
+                                <div class="text-[11px] text-emerald-400">Missed Call &bull; Texting Now</div>
+                            </div>
+                        </div>
+                        <button id="replayDemoBtn" type="button" class="rounded border border-gold-400/40 bg-gold-400/10 px-2.5 py-1 text-[11px] font-medium text-gold-200 transition hover:bg-gold-400/20">
+                            Replay
+                        </button>
+                    </div>
+
+                    <div id="smsChatBox" class="mt-4 flex h-[340px] flex-col gap-3 overflow-y-auto px-1 pb-2 text-xs leading-relaxed">
+                        <!-- Messages populated by JS -->
+                    </div>
+
+                    <div class="mt-3 flex items-center justify-between rounded-xl border border-white/10 bg-obsidian-950 px-3 py-2.5 text-[11px] text-zinc-400">
+                        <span>Test it live on your own phone</span>
+                        <a href="tel:7282411810" class="font-semibold text-gold-300 hover:underline">(728) 241-1810</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="border-b border-white/5 py-20">
+        <div class="mx-auto max-w-6xl px-6">
+            <div class="mx-auto max-w-2xl text-center">
+                <div class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">How It Works</div>
+                <h2 class="mt-3 font-serif text-3xl font-bold text-white sm:text-4xl">From Missed Call to Booked Appointment</h2>
+                <p class="mt-4 text-sm leading-relaxed text-zinc-400">
+                    When you're with a patient, under a car, or behind the chair, you can't stop to answer every ring. Clark Systems catches every missed call automatically.
+                </p>
+            </div>
+
+            <div class="mt-14 grid gap-6 md:grid-cols-3">
+                <div class="card-surface rounded-xl p-7">
+                    <div class="font-serif text-3xl font-bold text-gold-400/80">01</div>
+                    <h3 class="mt-4 font-serif text-xl font-bold text-white">A Call Goes Unanswered</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                        Whether your front desk is busy, you're after hours, or your hands are full with a client, the system detects the missed call instantly.
+                    </p>
+                </div>
+
+                <div class="card-surface rounded-xl p-7">
+                    <div class="font-serif text-3xl font-bold text-gold-400/80">02</div>
+                    <h3 class="mt-4 font-serif text-xl font-bold text-white">Instant Text-Back Fires</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                        Within seconds, the caller receives a friendly, plain-text SMS from your business number—stopping them from dialing the next competitor on Google.
+                    </p>
+                </div>
+
+                <div class="card-surface rounded-xl p-7">
+                    <div class="font-serif text-3xl font-bold text-gold-400/80">03</div>
+                    <h3 class="mt-4 font-serif text-xl font-bold text-white">Questions Answered &amp; Booked</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                        The automated assistant shares services, pricing, or hours and guides them straight to your booking link or directly onto your calendar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section: Starter, Core, Pro -->
+    <section id="packages" class="border-b border-white/5 py-20">
+        <div class="mx-auto max-w-6xl px-6">
+            <div class="mx-auto max-w-2xl text-center">
+                <div class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">Tailored Tiers</div>
+                <h2 class="mt-3 font-serif text-3xl font-bold text-white sm:text-4xl">Simple Packages for Every Size Business</h2>
+                <p class="mt-4 text-sm leading-relaxed text-zinc-400">
+                    Whether you're a solo local operator or a multi-provider medical clinic, pick the tier that matches your call volume.
+                </p>
+            </div>
+
+            <div class="mt-14 grid gap-7 lg:grid-cols-3">
+                <!-- Starter Tier -->
+                <div class="card-surface flex flex-col rounded-2xl p-8">
+                    <div class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Local Shops &amp; Solo Pros</div>
+                    <h3 class="mt-2 font-serif text-2xl font-bold text-white">Starter</h3>
+                    <p class="mt-2 text-xs text-zinc-400">Ideal for barbers, hair stylists, car tinters, detailers, used tire shops &amp; auto bays.</p>
+
+                    <div class="mt-6 border-y border-white/10 py-5">
+                        <div class="font-serif text-3xl font-bold text-white">$199 – $299<span class="font-sans text-sm font-normal text-zinc-400"> / mo</span></div>
+                        <div class="mt-1 text-xs text-gold-300/90">~$299 – $499 one-time setup</div>
+                    </div>
+
+                    <ul class="mt-6 flex-1 space-y-3 text-sm text-zinc-300">
+                        <li class="flex items-start gap-2.5"><span class="text-gold-400">&#10003;</span> Instant missed-call SMS text-back</li>
+                        <li class="flex items-start gap-2.5"><span class="text-gold-400">&#10003;</span> Standard hours, location &amp; pricing replies</li>
+                        <li class="flex items-start gap-2.5"><span class="text-gold-400">&#10003;</span> Direct link to your booking page or text request</li>
+                        <li class="flex items-start gap-2.5"><span class="text-gold-400">&#10003;</span> Fast ~15-minute template setup</li>
+                    </ul>
+
+                    <a href="mailto:bryson@clarksystems.com?subject=Starter%20Package%20Inquiry%20-%20Clark%20Systems" class="mt-8 block rounded border border-white/20 py-3 text-center text-xs font-semibold uppercase tracking-wider text-white transition hover:border-gold-400 hover:text-gold-200">
+                        Request Starter Setup
+                    </a>
+                </div>
+
+                <!-- Core Tier -->
+                <div class="card-surface flex flex-col rounded-2xl p-8">
+                    <div class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Independent Clinics</div>
+                    <h3 class="mt-2 font-serif text-2xl font-bold text-white">Core</h3>
+                    <p class="mt-2 text-xs text-zinc-400">For chiropractic, podiatry, dental, and wellness practices wanting automated recovery.</p>
+
+                    <div class="mt-6 border-y border-white/10 py-5">
+                        <div class="font-serif text-3xl font-bold text-white">Custom<span class="font-sans text-sm font-normal text-zinc-400"> / mo</span></div>
+                        <div class="mt-1 text-xs text-gold-300/90">Tailored to call volume &amp; workflow</div>
+                    </div>
+
+                    <ul class="mt-6 flex-1 space-y-3 text-sm text-zinc-300">
+                        <li class="flex items-start gap-2.5"><span class="text-gold-400">&#10003;</span> 24/7 missed-call SMS recovery</li>
+                        <li class="flex items-start gap-2.5"><span class="text-gold-400">&#10003;</span> Custom clinic FAQs, menu &amp; insurance/prep notes</li>
+                        <li class="flex items-start gap-2.5"><span class="text-gold-400">&#10003;</span> Dual booking: text-to-book or direct link</li>
+                        <li class="flex items-start gap-2.5"><span class="text-gold-400">&#10003;</span> Owner &amp; front-desk SMS notifications</li>
+                    </ul>
+
+                    <a href="mailto:bryson@clarksystems.com?subject=Core%20Package%20Inquiry%20-%20Clark%20Systems" class="mt-8 block rounded border border-white/20 py-3 text-center text-xs font-semibold uppercase tracking-wider text-white transition hover:border-gold-400 hover:text-gold-200">
+                        Inquire About Core
+                    </a>
+                </div>
+
+                <!-- Pro Tier -->
+                <div class="card-surface-featured gold-glow relative flex flex-col rounded-2xl p-8">
+                    <div class="absolute -top-3 right-6 rounded-full bg-gold-400 px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest text-obsidian-950">
+                        Most Popular for Clinics
+                    </div>
+                    <div class="text-xs font-semibold uppercase tracking-widest text-gold-300">Full Clinic Automation</div>
+                    <h3 class="mt-2 font-serif text-2xl font-bold text-white">Pro</h3>
+                    <p class="mt-2 text-xs text-zinc-300">Built for high-ticket med spas, dental groups, eye centers &amp; multi-provider offices.</p>
+
+                    <div class="mt-6 border-y border-gold-400/25 py-5">
+                        <div class="font-serif text-3xl font-bold text-gold-200">$850 – $1,000<span class="font-sans text-sm font-normal text-zinc-400"> / mo</span></div>
+                        <div class="mt-1 text-xs text-gold-300">$2,500 one-time custom setup</div>
+                    </div>
+
+                    <ul class="mt-6 flex-1 space-y-3 text-sm text-zinc-200">
+                        <li class="flex items-start gap-2.5"><span class="text-gold-400">&#10003;</span> Everything in Core + full calendar sync (Cal.com)</li>
+                        <li class="flex items-start gap-2.5"><span class="text-gold-400">&#10003;</span> Multi-appointment &amp; family scheduling support</li>
+                        <li class="flex items-start gap-2.5"><span class="text-gold-400">&#10003;</span> Automated Past-Patient Reactivation campaigns</li>
+                        <li class="flex items-start gap-2.5"><span class="text-gold-400">&#10003;</span> Priority support &amp; ongoing prompt tuning</li>
+                    </ul>
+
+                    <a href="tel:7282411810" class="mt-8 block rounded bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 py-3 text-center text-xs font-bold uppercase tracking-wider text-obsidian-950 transition hover:brightness-110">
+                        Test Live Demo: (728) 241-1810
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Matrix -->
+    <section id="comparison" class="border-b border-white/5 py-20">
+        <div class="mx-auto max-w-5xl px-6">
+            <div class="mb-10 text-center">
+                <div class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">Feature Breakdown</div>
+                <h2 class="mt-3 font-serif text-3xl font-bold text-white">Starter vs. Core vs. Pro</h2>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-white/10 bg-obsidian-900">
+                <table class="w-full min-w-[600px] text-left text-sm">
+                    <thead class="border-b border-white/10 bg-obsidian-850 text-xs uppercase tracking-wider text-zinc-400">
+                        <tr>
+                            <th class="px-6 py-4 font-semibold text-white">Capability</th>
+                            <th class="px-6 py-4 text-center">Starter</th>
+                            <th class="px-6 py-4 text-center">Core</th>
+                            <th class="px-6 py-4 text-center text-gold-300">Pro</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5 text-zinc-300">
+                        <tr>
+                            <td class="px-6 py-3.5">Instant Missed-Call Text-Back</td>
+                            <td class="px-6 py-3.5 text-center text-gold-400">&#10003;</td>
+                            <td class="px-6 py-3.5 text-center text-gold-400">&#10003;</td>
+                            <td class="px-6 py-3.5 text-center text-gold-400">&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-3.5">Business Hours, Services &amp; Pricing FAQ</td>
+                            <td class="px-6 py-3.5 text-center text-zinc-400">Template</td>
+                            <td class="px-6 py-3.5 text-center text-gold-400">&#10003; Custom</td>
+                            <td class="px-6 py-3.5 text-center text-gold-400">&#10003; Custom</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-3.5">Booking Link / Two-Way SMS Booking</td>
+                            <td class="px-6 py-3.5 text-center text-zinc-400">Link / Request</td>
+                            <td class="px-6 py-3.5 text-center text-gold-400">&#10003;</td>
+                            <td class="px-6 py-3.5 text-center text-gold-400">&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-3.5">Live Calendar Sync &amp; Webhooks</td>
+                            <td class="px-6 py-3.5 text-center text-zinc-600">&mdash;</td>
+                            <td class="px-6 py-3.5 text-center text-zinc-400">Optional</td>
+                            <td class="px-6 py-3.5 text-center text-gold-400">&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-3.5">Owner &amp; Front-Desk SMS Alerts</td>
+                            <td class="px-6 py-3.5 text-center text-zinc-600">&mdash;</td>
+                            <td class="px-6 py-3.5 text-center text-gold-400">&#10003;</td>
+                            <td class="px-6 py-3.5 text-center text-gold-400">&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-3.5">Past-Patient Reactivation Campaigns</td>
+                            <td class="px-6 py-3.5 text-center text-zinc-600">&mdash;</td>
+                            <td class="px-6 py-3.5 text-center text-zinc-400">Add-on</td>
+                            <td class="px-6 py-3.5 text-center text-gold-400">&#10003; Included</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past-Patient Reactivation & Bundle -->
+    <section id="reactivation" class="border-b border-white/5 py-20">
+        <div class="mx-auto grid max-w-6xl gap-8 px-6 lg:grid-cols-2">
+            <div class="card-surface rounded-2xl p-8 md:p-10">
+                <div class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">Standalone or Add-On</div>
+                <h2 class="mt-3 font-serif text-3xl font-bold text-white">Past-Patient Reactivation</h2>
+                <p class="mt-4 text-sm leading-relaxed text-zinc-300">
+                    Your best new appointments are often already in your existing contact list. We run simple, compliant SMS check-ins to re-engage overdue patients and fill open spots on your schedule without paid ads.
+                </p>
+                <ul class="mt-6 space-y-2.5 text-sm text-zinc-300">
+                    <li class="flex items-start gap-2.5"><span class="text-gold-400">&bull;</span> Friendly, natural check-in texts tailored to your clinic</li>
+                    <li class="flex items-start gap-2.5"><span class="text-gold-400">&bull;</span> Replies go straight into SMS booking or to your front desk</li>
+                    <li class="flex items-start gap-2.5"><span class="text-gold-400">&bull;</span> Built-in opt-out compliance (A2P 10DLC ready)</li>
+                </ul>
+            </div>
+
+            <div class="card-surface-featured rounded-2xl p-8 md:p-10">
+                <div class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">Complete Growth Bundle</div>
+                <h2 class="mt-3 font-serif text-3xl font-bold text-white">Bundle &amp; Save</h2>
+                <p class="mt-4 text-sm leading-relaxed text-zinc-300">
+                    Combine <strong class="font-medium text-white">24/7 Missed-Call SMS Recovery</strong> with <strong class="font-medium text-white">Past-Patient Reactivation</strong> under our Pro tier so you're capturing new inbound demand while automatically bringing previous patients back.
+                </p>
+                <div class="mt-6 rounded-xl border border-gold-400/25 bg-obsidian-950/80 p-5 text-sm text-zinc-200">
+                    <div class="font-semibold text-gold-200">One recovered visit pays for the system.</div>
+                    <p class="mt-1 text-xs leading-relaxed text-zinc-400">
+                        For independent clinics and med spas, catching just 1–2 missed consultations or treatments a month covers the retainer.
+                    </p>
+                </div>
+                <a href="mailto:bryson@clarksystems.com?subject=Bundle%20%2F%20Pro%20Setup%20-%20Clark%20Systems" class="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-300 hover:underline">
+                    Ask about bundling your clinic &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="border-b border-white/5 py-20">
+        <div class="mx-auto max-w-3xl px-6">
+            <div class="mb-10 text-center">
+                <div class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">Common Questions</div>
+                <h2 class="mt-3 font-serif text-3xl font-bold text-white">FAQ</h2>
+            </div>
+
+            <div class="space-y-3" id="faqList">
+                <div class="rounded-xl border border-white/10 bg-obsidian-900">
+                    <button type="button" class="faq-toggle flex w-full items-center justify-between px-6 py-4 text-left text-sm font-medium text-white">
+                        <span>Do I have to change my current business phone number?</span>
+                        <span class="faq-icon text-gold-300">+</span>
+                    </button>
+                    <div class="faq-body hidden px-6 pb-4 text-sm leading-relaxed text-zinc-400">
+                        No. Your existing phone number stays the same. We simply configure conditional call forwarding on unanswered calls so the missed-call text-back triggers automatically.
+                    </div>
+                </div>
+
+                <div class="rounded-xl border border-white/10 bg-obsidian-900">
+                    <button type="button" class="faq-toggle flex w-full items-center justify-between px-6 py-4 text-left text-sm font-medium text-white">
+                        <span>How fast can we get set up?</span>
+                        <span class="faq-icon text-gold-300">+</span>
+                    </button>
+                    <div class="faq-body hidden px-6 pb-4 text-sm leading-relaxed text-zinc-400">
+                        Starter templates for local service shops can be ready in about 15 minutes once we have your hours, services, and booking link. Custom Core and Pro clinic builds typically take a few days depending on your calendar and SMS verification.
+                    </div>
+                </div>
+
+                <div class="rounded-xl border border-white/10 bg-obsidian-900">
+                    <button type="button" class="faq-toggle flex w-full items-center justify-between px-6 py-4 text-left text-sm font-medium text-white">
+                        <span>How do I test it before committing?</span>
+                        <span class="faq-icon text-gold-300">+</span>
+                    </button>
+                    <div class="faq-body hidden px-6 pb-4 text-sm leading-relaxed text-zinc-400">
+                        Call <strong class="text-gold-200">(728) 241-1810</strong> right now, let it hang up, and check your text messages. You can ask about services, check availability, and walk through booking just like a real caller would.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer class="bg-obsidian-950 py-14">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-6 text-center md:flex-row md:text-left">
+            <div>
+                <div class="font-serif text-xl font-bold tracking-widest text-white">CLARK SYSTEMS</div>
+                <p class="mt-2 text-xs text-zinc-400">
+                    Clark Systems LLC &bull; Serving Palm Beach County &amp; South Florida
+                </p>
+                <p class="mt-1 text-xs text-zinc-500">
+                    <a href="https://clarksystemsai.com" class="hover:text-gold-300">clarksystemsai.com</a>
+                    &nbsp;|&nbsp;
+                    <a href="mailto:bryson@clarksystems.com" class="hover:text-gold-300">bryson@clarksystems.com</a>
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center gap-3 md:items-end">
+                <a href="tel:7282411810" class="rounded bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-6 py-3 text-xs font-bold uppercase tracking-wider text-obsidian-950 transition hover:brightness-110">
+                    Call Live Demo: (728) 241-1810
+                </a>
+                <div class="text-[11px] text-zinc-500">&copy; 2026 Clark Systems LLC. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive SMS Demo Replay
+        const demoMessages = [
+            { sender: 'bot', text: 'Hey! Sorry we missed your call at Clark Systems. Are you looking to book an appointment or ask about our services?' },
+            { sender: 'user', text: 'Hi, do you have anything open tomorrow afternoon?' },
+            { sender: 'bot', text: 'Yes—we have openings tomorrow at 2:00 PM and 4:15 PM. Which time works best for you?' },
+            { sender: 'user', text: '2:00 PM works!' },
+            { sender: 'bot', text: 'You’re all set for tomorrow at 2:00 PM! We’ll send a quick reminder beforehand. Reply anytime if you need to reschedule.' }
+        ];
+
+        const chatBox = document.getElementById('smsChatBox');
+        const replayBtn = document.getElementById('replayDemoBtn');
+        let demoTimers = [];
+
+        function playDemo() {
+            demoTimers.forEach(clearTimeout);
+            demoTimers = [];
+            chatBox.innerHTML = '';
+
+            demoMessages.forEach((msg, index) => {
+                const t = setTimeout(() => {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'msg-anim max-w-[85%] rounded-2xl px-3.5 py-2.5 ' + (
+                        msg.sender === 'bot'
+                            ? 'self-start bg-obsidian-800 text-zinc-100 border border-white/10 rounded-bl-sm'
+                            : 'self-end bg-gold-400 text-obsidian-950 font-medium rounded-br-sm'
+                    );
+                    bubble.textContent = msg.text;
+                    chatBox.appendChild(bubble);
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }, index * 1100);
+                demoTimers.push(t);
+            });
+        }
+
+        replayBtn.addEventListener('click', playDemo);
+        playDemo();
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const body = btn.nextElementSibling;
+                const icon = btn.querySelector('.faq-icon');
+                const isOpen = !body.classList.contains('hidden');
+                body.classList.toggle('hidden');
+                icon.textContent = isOpen ? '+' : '-';
+            });
+        });
+    </script>
+</body>
+</html>
